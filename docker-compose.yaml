@@ -1,0 +1,13 @@
+services:
+  web:
+    image: php:8.3-apache
+    container_name: php_apache
+    ports:
+      - "8080:80"
+    volumes:
+      - ./app:/var/www/html
+      - ./data.json:/data.json
+    env_file:
+      - .env
+    entrypoint: /bin/bash -c "cp /data.json /var/www/html/data.json && exec apache2-foreground"
+    restart: unless-stopped
